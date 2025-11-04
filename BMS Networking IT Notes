@@ -1,0 +1,141 @@
+**********************************
+//Harddrive Cleanups
+**********************************
+sfc/scannow
+DISM/Online/Cleanup-Image/RestoreHealth
+
+**********************************
+//Displays protocol statistics and current TCP/IP network connections. Good for getting 
+**********************************
+netstat -ano
+//details:
+///NETSTAT [-a] [-b] [-e] [-f] [-i] [-n] [-o] [-p proto] [-r] [-s] [-t] [-x] [-y] [interval]
+
+  -a            Displays all connections and listening ports.
+  -b            Displays the executable involved in creating each connection or
+                listening port. In some cases well-known executables host
+                multiple independent components, and in these cases the
+                sequence of components involved in creating the connection
+                or listening port is displayed. In this case the executable
+                name is in [] at the bottom, on top is the component it called,
+                and so forth until TCP/IP was reached. Note that this option
+                can be time-consuming and will fail unless you have sufficient
+                permissions.
+  -c            Displays a list of processes sorted by the number of TCP or UDP
+                ports currently consumed.
+  -d            Displays DSCP value assocated with each connection.
+  -e            Displays Ethernet statistics. This may be combined with the -s
+                option.
+  -f            Displays Fully Qualified Domain Names (FQDN) for foreign
+                addresses.
+  -i            Displays the time spent by a TCP connection in its current state.
+  -n            Displays addresses and port numbers in numerical form.
+  -o            Displays the owning process ID associated with each connection.
+  -p proto      Shows connections for the protocol specified by proto; proto
+                may be any of: TCP, UDP, TCPv6, or UDPv6.  If used with the -s
+                option to display per-protocol statistics, proto may be any of:
+                IP, IPv6, ICMP, ICMPv6, TCP, TCPv6, UDP, or UDPv6.
+  -q            Displays all connections, listening ports, and bound
+                nonlistening TCP ports. Bound nonlistening ports may or may not
+                be associated with an active connection.
+  -r            Displays the routing table.
+  -s            Displays per-protocol statistics.  By default, statistics are
+                shown for IP, IPv6, ICMP, ICMPv6, TCP, TCPv6, UDP, and UDPv6;
+                the -p option may be used to specify a subset of the default.
+  -t            Displays the current connection offload state.
+  -x            Displays NetworkDirect connections, listeners, and shared
+                endpoints.
+  -y            Displays the TCP connection template for all connections.
+                Cannot be combined with the other options.
+  interval      Redisplays selected statistics, pausing interval seconds
+                between each display.  Press CTRL+C to stop redisplaying
+                statistics.  If omitted, netstat will print the current
+                configuration information once.
+///
+**********************************
+//Find out user on computer and user groups, resolving platform credentials and permission levels on PCs 
+**********************************
+whoami
+whoami -all
+whoami -groups
+
+WhoAmI has three ways of working:
+
+Syntax 1:
+    WHOAMI [/UPN | /FQDN | /LOGONID]
+
+Syntax 2:
+    WHOAMI { [/USER] [/GROUPS] [/CLAIMS] [/PRIV] } [/FO format] [/NH]
+
+Syntax 3:
+    WHOAMI /ALL [/FO format] [/NH]
+
+Description:
+    This utility can be used to get user name and group information
+    along with the respective security identifiers (SID), claims,
+    privileges, logon identifier (logon ID) for the current user
+    on the local system. I.e. who is the current logged on user?
+    If no switch is specified, tool displays the user name in NTLM
+    format (domain\username).
+
+Parameter List:
+    /UPN                    Displays the user name in User Principal
+                            Name (UPN) format.
+
+    /FQDN                   Displays the user name in Fully Qualified
+                            Distinguished Name (FQDN) format.
+
+    /USER                   Displays information on the current user
+                            along with the security identifier (SID).
+
+    /GROUPS                 Displays group membership for current user,
+                            type of account, security identifiers (SID)
+                            and attributes.
+
+    /CLAIMS                 Displays claims for current user,
+                            including claim name, flags, type and values.
+
+    /PRIV                   Displays security privileges of the current
+                            user.
+
+    /LOGONID                Displays the logon ID of the current user.
+
+    /ALL                    Displays the current user name, groups
+                            belonged to along with the security
+                            identifiers (SID), claims and privileges for
+                            the current user access token.
+
+    /FO       format        Specifies the output format to be displayed.
+                            Valid values are TABLE, LIST, CSV.
+                            Column headings are not displayed with CSV
+                            format. Default format is TABLE.
+
+    /NH                     Specifies that the column header should not
+                            be displayed in the output. This is
+                            valid only for TABLE and CSV formats.
+
+    /?                      Displays this help message.
+
+Examples:
+    WHOAMI
+    WHOAMI /UPN
+    WHOAMI /FQDN
+    WHOAMI /LOGONID
+    WHOAMI /USER
+    WHOAMI /USER /FO LIST
+    WHOAMI /USER /FO CSV
+    WHOAMI /GROUPS
+    WHOAMI /GROUPS /FO CSV /NH
+    WHOAMI /CLAIMS
+    WHOAMI /CLAIMS /FO LIST
+    WHOAMI /PRIV
+    WHOAMI /PRIV /FO TABLE
+    WHOAMI /USER /GROUPS
+    WHOAMI /USER /GROUPS /CLAIMS /PRIV
+    WHOAMI /ALL
+    WHOAMI /ALL /FO LIST
+    WHOAMI /ALL /FO CSV /NH
+    WHOAMI /?
+
+
+
