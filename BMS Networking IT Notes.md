@@ -137,5 +137,22 @@ Examples:
     WHOAMI /ALL /FO CSV /NH
     WHOAMI /?
 
+**********************************
+//Find out the MAC address of a device on a network
+**********************************
+
+Get-NetNeighbor -AddressFamily IPv4 -IPAddress [DEVICE IP ADDRESS] |
+>>     Select-Object InterfaceAlias, IPAddress, LinkLayerAddress, State
 
 
+
+| Brand / Platform | Primary OUI Prefix(es) | Notes & Chipset Variations |
+| :--- | :--- | :--- |
+| **Tridium (Niagara)** | `00:01:F0` | Standard for legacy JACE-600/700; JACE-8000/9000 often use Texas Instruments SoC OUIs (e.g., `50:65:83`, `98:5D:AD`). |
+| **Trend Control Systems** | `00:40:FD`, `00:1F:F8` | Trend (Honeywell) IQ3/IQ4 controllers frequently use parent Honeywell OUIs (`00:40:FD`) or third-party Ethernet module prefixes. |
+| **Distech Controls** | `38:F7:CD:A` | Registered as an MA-M block; older ECLYPSE or LonWorks/BACnet models may also show third-party Wi-Fi/Ethernet chip OUIs. |
+| **Schneider Electric** | `00:00:54`, `00:04:17`, `00:11:00`, `9C:0E:51` | Covers EcoStruxure (SmartX/AS-P/AS-B), TAC, and Andover Continuum; `00:8D:F4:5` is also used on newer hardware. |
+| **Siemens Building Tech** | `00:05:19`, `00:01:E3`, `00:0B:A3` | `00:05:19` is dedicated to Siemens Building Technologies (Desigo/PXC), while general Siemens AG prefixes appear on newer lines. |
+| **Johnson Controls** | `00:10:8D` | Used across Metasys supervisory engines (NAE/NIE/SNE) and IP field controllers. |
+| **Honeywell** | `00:40:FD`, `00:10:BF`, `00:20:4A` | Covers Centraline, ComfortPoint, and WEB-8000/CIPer controllers. |
+| **Alerton** | `00:60:2D` | Assigned directly to Alerton Technologies for Compass/Ascent IP controllers. |
