@@ -1,13 +1,13 @@
 **********************************
-//Harddrive Cleanups
+**Harddrive Cleanups**
 **********************************
-sfc/scannow
-DISM/Online/Cleanup-Image/RestoreHealth
+>>     sfc/scannow
+>>     DISM/Online/Cleanup-Image/RestoreHealth
 
 **********************************
-//Displays protocol statistics and current TCP/IP network connections. Good for getting 
+**Displays protocol statistics and current TCP/IP network connections. Good for getting**
 **********************************
-netstat -ano
+>>     netstat -ano
 //details:
 ///NETSTAT [-a] [-b] [-e] [-f] [-i] [-n] [-o] [-p proto] [-r] [-s] [-t] [-x] [-y] [interval]
 
@@ -53,7 +53,7 @@ netstat -ano
                 configuration information once.
 ///
 **********************************
-//Find out user on computer and user groups, resolving platform credentials and permission levels on PCs 
+**Find out user on computer and user groups, resolving platform credentials and permission levels on PCs**
 **********************************
 whoami
 whoami -all
@@ -79,42 +79,18 @@ Description:
     format (domain\username).
 
 Parameter List:
-    /UPN                    Displays the user name in User Principal
-                            Name (UPN) format.
 
-    /FQDN                   Displays the user name in Fully Qualified
-                            Distinguished Name (FQDN) format.
-
-    /USER                   Displays information on the current user
-                            along with the security identifier (SID).
-
-    /GROUPS                 Displays group membership for current user,
-                            type of account, security identifiers (SID)
-                            and attributes.
-
-    /CLAIMS                 Displays claims for current user,
-                            including claim name, flags, type and values.
-
-    /PRIV                   Displays security privileges of the current
-                            user.
-
-    /LOGONID                Displays the logon ID of the current user.
-
-    /ALL                    Displays the current user name, groups
-                            belonged to along with the security
-                            identifiers (SID), claims and privileges for
-                            the current user access token.
-
-    /FO       format        Specifies the output format to be displayed.
-                            Valid values are TABLE, LIST, CSV.
-                            Column headings are not displayed with CSV
-                            format. Default format is TABLE.
-
-    /NH                     Specifies that the column header should not
-                            be displayed in the output. This is
-                            valid only for TABLE and CSV formats.
-
-    /?                      Displays this help message.
+|    /UPN                   |   Displays the user name in User Principal Name (UPN) format.
+|   /FQDN                   |   Displays the user name in Fully Qualified Distinguished Name (FQDN) format.
+|   /USER                   |   Displays information on the current user along with the security identifier (SID).
+|   /GROUPS                 |   Displays group membership for current user,type of account, security identifiers (SID) and attributes.
+|   /CLAIMS                 |   isplays claims for current user, including claim name, flags, type and values.
+|    /PRIV                  |    Displays security privileges of the current user.
+|    /LOGONID               |    Displays the logon ID of the current user.
+|   /ALL                    |   Displays the current user name, groups belonged to along with the security identifiers (SID), claims and privileges for  the current user access token.
+|   /FO       format        |   Specifies the output format to be displayed. Valid values are TABLE, LIST, CSV. Column headings are not displayed with CSV format. Default format is TABLE.
+|   /NH                     |   Specifies that the column header should not be displayed in the output. This is valid only for TABLE and CSV formats.
+|   /?                      |   Displays this help message.
 
 Examples:
     WHOAMI
@@ -138,11 +114,10 @@ Examples:
     WHOAMI /?
 
 **********************************
-//Find out the MAC address of a device on a network
+**Find out the MAC address of a device on a network**
 **********************************
 
-Get-NetNeighbor -AddressFamily IPv4 -IPAddress [DEVICE IP ADDRESS] |
->>     Select-Object InterfaceAlias, IPAddress, LinkLayerAddress, State
+>>     Get-NetNeighbor -AddressFamily IPv4 -IPAddress [DEVICE IP ADDRESS] | Select-Object InterfaceAlias, IPAddress, LinkLayerAddress, State
 
 
 
